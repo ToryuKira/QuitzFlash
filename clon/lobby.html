@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Sala de espera de QuitzFlash: comparte el PIN, reúne jugadores y comienza el reto." />
+  <title>Sala de espera · QuitzFlash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Inicio de QuitzFlash">
+        <span class="brand-badge" aria-hidden="true">⚡</span>
+        <span><span class="brand-quitz">Quitz</span><span class="brand-flash">Flash</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Explorar</a>
+        <a href="lobby.html" class="nav-link" aria-current="page">Sala</a>
+        <a href="juego.html" class="nav-link">Jugar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="lobby-main">
+    <div class="container lobby-grid">
+      <section class="lobby-card pin-panel" aria-label="Código de sala">
+        <span class="hero-pill">Sala lista para jugar</span>
+        <h1>Código PIN de <span class="accent-mint">QuitzFlash</span></h1>
+        <p class="lobby-subtitle">
+          Trivia seleccionada: <strong id="selected-quiz-title">Cargando...</strong>
+        </p>
+
+        <div class="pin-box" id="pin-display" aria-live="polite">000000</div>
+
+        <div class="pin-actions">
+          <button type="button" class="btn btn-mint" id="copy-pin-btn">Copiar PIN</button>
+          <button type="button" class="btn btn-outline-light" id="new-pin-btn">Nuevo PIN</button>
+        </div>
+
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+
+        <div class="config-row">
+          <label for="time-select">Tiempo por pregunta:</label>
+          <select id="time-select" class="select-control">
+            <option value="10">10 segundos (Relámpago)</option>
+            <option value="15" selected>15 segundos (Estándar)</option>
+            <option value="20">20 segundos (Tranquilo)</option>
+          </select>
+        </div>
+
+        <a href="juego.html" class="btn btn-mint btn-start" id="start-game-btn">
+          Comenzar partida
+        </a>
+      </section>
+
+      <section class="lobby-card players-panel" aria-label="Jugadores en la sala">
+        <div class="players-header">
+          <h2>Jugadores conectados</h2>
+          <span class="player-count" id="player-count">0 jugadores</span>
+        </div>
+
+        <form class="add-player-form" id="add-player-form">
+          <label for="player-name-input" hidden>Nombre del jugador</label>
+          <input type="text" id="player-name-input" placeholder="Agregar apodo o jugador..." maxlength="20" required />
+          <button type="submit" class="btn btn-purple-sm">Añadir</button>
+        </form>
+
+        <ul class="players-list" id="players-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong><span class="brand-quitz">Quitz</span><span class="brand-flash">Flash</span></strong> · Sala de espera
+        interactiva</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/lobby.js"></script>
+</body>
+
+</html>

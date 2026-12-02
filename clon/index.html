@@ -1,19 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="QuitzFlash: crea y juega retos de preguntas rápidas en vivo con tu grupo." />
+  <title>QuitzFlash · Retos y trivias en vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Inicio de QuitzFlash">
+        <span class="brand-badge" aria-hidden="true">⚡</span>
+        <span><span class="brand-quitz">Quitz</span><span class="brand-flash">Flash</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link" aria-current="page">Explorar</a>
+        <a href="lobby.html" class="nav-link">Sala</a>
+        <a href="juego.html" class="nav-link">Jugar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-pill">Aprende y compite al instante</span>
+          <h1>Convierte cualquier tema en un <span class="accent-mint">reto relámpago</span></h1>
+          <p>
+            Elige una trivia lista para usar, abre una sala con PIN en segundos y pon a prueba la rapidez de tu grupo
+            desde cualquier pantalla.
+          </p>
+          <div class="hero-actions">
+            <a href="lobby.html" class="btn btn-mint" id="quick-start-btn">Abrir sala rápida</a>
+            <a href="#catalogo" class="btn btn-outline-light">Explorar trivias</a>
+          </div>
+        </div>
+
+        <aside class="hero-preview" aria-label="Vista previa de una pregunta">
+          <div class="preview-header">
+            <span>VISTA PREVIA · 15s</span>
+            <span>+1.000 PTS</span>
+          </div>
+          <div class="preview-question">
+            ¿Qué etiqueta HTML5 envuelve el contenido principal de una página?
+          </div>
+          <div class="preview-options">
+            <div class="preview-opt opt-a">▲ &lt;header&gt;</div>
+            <div class="preview-opt opt-b">◆ &lt;main&gt; ✓</div>
+            <div class="preview-opt opt-c">● &lt;aside&gt;</div>
+            <div class="preview-opt opt-d">■ &lt;footer&gt;</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-top">
+          <h2>Trivias destacadas</h2>
+
+          <div class="controls-bar">
+            <div class="search-field">
+              <label for="search-input" class="sr-only" hidden>Buscar trivia</label>
+              <input type="search" id="search-input" placeholder="Buscar por tema o título..."
+                aria-label="Buscar trivia por tema o título" />
+            </div>
+
+            <div class="filter-pills" role="group" aria-label="Filtrar por categoría">
+              <button type="button" class="filter-btn active" data-category="Todas">Todas</button>
+              <button type="button" class="filter-btn" data-category="Tecnología">Tecnología</button>
+              <button type="button" class="filter-btn" data-category="Ciencia">Ciencia</button>
+              <button type="button" class="filter-btn" data-category="Cultura">Cultura</button>
+              <button type="button" class="filter-btn" data-category="Lógica">Lógica</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-grid" id="quiz-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong><span class="brand-quitz">Quitz</span><span class="brand-flash">Flash</span></strong> · Experiencia
+        interactiva de aprendizaje en vivo</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/index.js"></script>
+</body>
+
 </html>
